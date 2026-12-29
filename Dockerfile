@@ -36,5 +36,5 @@ FROM scratch AS export
 COPY --from=build /app/dist /
 
 # --- Local preview of the production build -----------------------------
-FROM nginx:1-alpine@sha256:a3554c0d0b48177b1413c26e01f695334428020d9df01243fbae3e11cfd17417 AS preview
+FROM nginx:1-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS preview
 COPY --from=build /app/dist /usr/share/nginx/html
