@@ -1,8 +1,9 @@
-// Structured data (schema.org JSON-LD) for the home pages.
+// Structured data (schema.org JSON-LD) for the home pages and the vulnerability management page.
 // Deliberately without email/phone: contact data stays protected (see protect.ts).
 import { getImage } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import { t, contact, routes, type Lang } from '../i18n/content';
+import { check } from '../data/schwachstellenmanagement';
 
 const KNOWS_ABOUT = [
   'Kubernetes',
@@ -26,6 +27,7 @@ const KNOWS_ABOUT = [
   'HashiCorp Vault',
   'Istio',
   'Kubernetes Security',
+  'Vulnerability Management',
   'Observability',
   'Cloud Architecture',
   'IT Architecture',
@@ -103,10 +105,16 @@ export async function homeSchema(lang: Lang, site: URL) {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: c.services.title,
-          itemListElement: c.services.items.map((s) => ({
-            '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name: s.title, description: s.blocks.map((b) => b.name.replace(/\u00AD/g, '')).join(', '), provider: { '@id': business } },
-          })),
+          itemListElement: [
+            ...c.services.items.map((s) => ({
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: s.title, description: s.blocks.map((b) => b.name.replace(/\u00AD/g, '')).join(', '), provider: { '@id': business } },
+            })),
+            // German-only landing page
+            ...(lang === 'de'
+              ? [{ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': new URL(`${check.path}#service`, site).href, name: check.teaser.title, description: check.description, url: new URL(check.path, site).href, provider: { '@id': business } } }]
+              : []),
+          ],
         },
       },
       {
@@ -116,6 +124,55 @@ export async function homeSchema(lang: Lang, site: URL) {
         name: contact.company,
         inLanguage: ['de', 'en'],
         publisher: { '@id': business },
+      },
+    ],
+  };
+}
+
+export function checkSchema(site: URL) {
+  const url = new URL(check.path, site).href;
+  const business = new URL('/#business', site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#page`,
+        url,
+        name: check.title,
+        description: check.description,
+        inLanguage: 'de',
+        dateModified: check.updated,
+        isPartOf: { '@id': new URL('/#website', site).href },
+        about: { '@id': `${url}#service` },
+        author: { '@type': 'Person', '@id': new URL('/#person', site).href, name: contact.name },
+      },
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: check.teaser.title,
+        serviceType: check.breadcrumb,
+        description: check.description,
+        url,
+        image: new URL(check.ogImage, site).href,
+        provider: { '@type': 'ProfessionalService', '@id': business, name: contact.company, url: new URL('/', site).href },
+        areaServed: ['Germany', 'Austria', 'Switzerland'].map((name) => ({ '@type': 'Country', name })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('de').blog.breadcrumbHome, item: new URL('/', site).href },
+          { '@type': 'ListItem', position: 2, name: check.breadcrumb, item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: check.faq.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
       },
     ],
   };

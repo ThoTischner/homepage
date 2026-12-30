@@ -22,10 +22,12 @@ interface Props {
   schema?: object;
   /** Open Graph image path, defaults to the language's site image */
   ogImage?: string;
+  /** Alt text of the Open Graph image, defaults to the site's */
+  ogAlt?: string;
   ogType?: 'website' | 'article';
 }
 
-const { lang, title, description, alternates = {}, isHome = false, noindex = false, schema, ogImage: ogPath, ogType = 'website' } = Astro.props;
+const { lang, title, description, alternates = {}, isHome = false, noindex = false, schema, ogImage: ogPath, ogAlt, ogType = 'website' } = Astro.props;
 const c = t(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternateEntries = Object.entries(alternates) as [Lang, string][];
@@ -67,12 +69,12 @@ const ogImage = new URL(ogPath ?? `/og-${lang}.jpg`, Astro.site);
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={c.meta.ogAlt} />
+        <meta property="og:image:alt" content={ogAlt ?? c.meta.ogAlt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImage} />
-        <meta name="twitter:image:alt" content={c.meta.ogAlt} />
+        <meta name="twitter:image:alt" content={ogAlt ?? c.meta.ogAlt} />
       </>
     )}
     <slot name="head" />

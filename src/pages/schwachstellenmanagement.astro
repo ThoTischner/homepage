@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BandMedia from '../components/BandMedia.astro';
+import CheckDiagram from '../components/CheckDiagram.astro';
+import CheckFunnel from '../components/CheckFunnel.astro';
+import Footer from '../components/Footer.astro';
+import ProtectedLink from '../components/ProtectedLink.astro';
+import portrait from '../assets/portrait.jpg';
+import bgFibre from '../assets/check/fibre.jpg';
+import bgCode from '../assets/check/code.jpg';
+import bgRacks from '../assets/bg/hero.jpg';
+import stopPhoto from '../assets/check/stop.jpg';
+import teamPhoto from '../assets/check/team.jpg';
+import '../styles/schwachstellenmanagement.css';
+import { check } from '../data/schwachstellenmanagement';
+import { checkSchema } from '../lib/schema';
+import { t, contact, mailto, routes } from '../i18n/content';
+
+// Page order tells one story, bands alternate dark and light:
+// flood of findings, most of it noise, the funnel, five fixes, the one emergency, how it works, steps, questions, contact
+const c = t('de');
+const schema = checkSchema(Astro.site!);
+const mail = `${mailto(check.mailSubject)}&body=${encodeURIComponent(check.mailBody)}`;
+const quote = c.projects.reference;
+const quoteParts = quote.quote.split(/\*\*(.+?)\*\*/);
+// Three of a hundred dots are marked, spread over the grid
+const hits = [27, 54, 81];
+---
+
+<Base lang="de" title={check.title} description={check.description} schema={schema} ogImage={check.ogImage} ogAlt={check.ogAlt} isHome>
+  <div class="home check">
+    <header class="topbar theme-dark">
+      <div class="topbar-inner">
+        <a class="topbar-brand" href={routes.de.home}>{contact.name} <span>IT Systems</span></a>
+        <nav class="topnav" aria-label={c.ui.navLabel}>
+          <ul role="list">
+            {check.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="topbar-actions">
+          <ProtectedLink class="pill pill-solid pill-sm" href={mail} fallback="#anfrage">{check.cta}</ProtectedLink>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="check-main" tabindex="-1">
+      <section class="band theme-dark check-hero" aria-labelledby="hero-title">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href={routes.de.home}>{c.blog.breadcrumbHome}</a></li>
+            <li aria-current="page">{check.breadcrumb}</li>
+          </ol>
+        </nav>
+        <h1 id="hero-title">{check.h1}</h1>
+        <p class="check-lead">{check.lead}</p>
+        <div class="check-actions">
+          <ProtectedLink class="pill pill-solid" href={mail} fallback="#anfrage">{check.cta}</ProtectedLink>
+          <a class="pill pill-ghost" href="#trichter">{check.ctaSecondary} <span aria-hidden="true">↓</span></a>
+        </div>
+        <ol class="hero-flow" role="list">
+          {check.heroFlow.map((f) => (
+            <li>
+              <span class="hero-flow-value">{f.value}</span>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ol>
+        <BandMedia src={bgFibre} eager />
+      </section>
+
+      <section class="band odds" aria-labelledby="odds-title">
+        <div class="dots" role="img" aria-label={check.odds.label} data-reveal>
+          {Array.from({ length: 100 }, (_, i) => <span class:list={['dot', `dot-d${(i % 10) + Math.floor(i / 10)}`, { 'dot--hit': hits.includes(i) }]}></span>)}
+        </div>
+        <div data-reveal>
+          <h2 id="odds-title">{check.odds.title}</h2>
+          <p class="odds-big">{check.odds.big}</p>
+          <p>{check.odds.text}</p>
+          <p class="meta"><a href={check.odds.sourceUrl}>{check.odds.source}</a></p>
+        </div>
+      </section>
+
+      <section id="trichter" class="band theme-dark funnel-band" aria-labelledby="funnel-title">
+        <h2 id="funnel-title">{check.funnel.title}</h2>
+        <CheckFunnel />
+      </section>
+
+      <section id="beheben" class="band fixes" aria-labelledby="fixes-title">
+        <div class="fixes-text">
+          <h2 id="fixes-title">{check.fixes.title}</h2>
+          <p>{check.fixes.text}</p>
+          <ol class="fix-list" role="list" aria-label={check.fixes.note}>
+            {check.fixes.items.map((f, i) => (
+              <li class={`fix fix-${i + 1}`} data-reveal>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><path d="M10 16.5l4.2 4.2L22.5 12" /></svg>
+                <span class="fix-title">{f.title}</span>
+                <span class="fix-status">{f.status}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="meta">{check.fixes.note}</p>
+        </div>
+        <div class="fixes-photo" data-reveal>
+          <Image src={teamPhoto} alt="" widths={[640, 1100, 1600]} sizes="(min-width: 1000px) 40vw, 100vw" />
+        </div>
+      </section>
+
+      <section id="notschalter" class="band theme-dark stop" aria-labelledby="stop-title">
+        <div class="stop-head">
+          <h2 id="stop-title">{check.stop.title}</h2>
+          <p>{check.stop.text}</p>
+        </div>
+        <div class="stop-demo" data-stop>
+          <div class="stop-photo">
+            <Image src={stopPhoto} alt="" widths={[640, 1100, 1600]} sizes="(min-width: 1000px) 45vw, 100vw" />
+            <button class="stop-button" type="button" hidden data-again={check.stop.again}><span>{check.stop.button}</span></button>
+          </div>
+          <div class="stop-log">
+            <p class="meta">{check.stop.logTitle}</p>
+            <ol role="list">
+              {check.stop.log.map((l) => (
+                <li class:list={['log', { 'log--alarm': l.alarm, 'log--ok': l.ok }]}>
+                  <time>{l.time}</time>
+                  <span>{l.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <h3 class="rules-title">{check.stop.rulesTitle}</h3>
+        <dl class="rules">
+          {check.stop.rules.map((r, i) => (
+            <div class={`rule rule-${i + 1}`} data-reveal>
+              <dt>{r.mode}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="band" aria-labelledby="diagram-title">
+        <div class="check-center">
+          <h2 id="diagram-title">{check.diagram.title}</h2>
+          <p>{check.diagram.text}</p>
+        </div>
+        <div data-reveal>
+          <CheckDiagram />
+        </div>
+      </section>
+
+      <section id="ablauf" class="band theme-dark" aria-labelledby="steps-title">
+        <h2 id="steps-title" class="check-center">{check.steps.title}</h2>
+        <ol class="path" role="list">
+          {check.steps.items.map((s, i) => (
+            <li data-reveal class={`path-step path-step--${i + 1}`}>
+              <span class="path-num" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p class="path-time">{s.time}</p>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <BandMedia src={bgCode} />
+      </section>
+
+      <section id="fragen" class="band questions" aria-labelledby="faq-title">
+        <div class="questions-side">
+          <h2 id="faq-title">{check.faqTitle}</h2>
+          <div class="case glass">
+            <h3>{check.practice.title}</h3>
+            <p>{check.practice.text}</p>
+            <a class="link-all" href={check.practice.href}>{check.practice.link} →</a>
+          </div>
+        </div>
+        <div>
+          <div class="article-faq">
+            {check.faq.map(({ q, a }, i) => (
+              <details open={i === 0}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+          <p class="meta sources">
+            {check.sourcesTitle}: {check.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url}>{s.title}</a></>)}
+          </p>
+        </div>
+      </section>
+
+      <section id="anfrage" class="band theme-dark final" aria-labelledby="final-title">
+        <Image src={portrait} alt={c.hero.portraitAlt} width={192} height={192} widths={[192, 288]} sizes="96px" class="final-photo" />
+        <h2 id="final-title">{check.final.title}</h2>
+        <p class="check-lead">{check.final.text}</p>
+        <div class="check-actions">
+          <ProtectedLink class="pill pill-solid" href={mail} fallback={`${routes.de.home}#${c.contactSection.id}`}>{check.cta}</ProtectedLink>
+          <ProtectedLink class="pill pill-ghost" href={contact.phoneHref} fallback={routes.de.imprint}>{check.final.call}</ProtectedLink>
+        </div>
+        <ul class="final-facts" role="list">
+          {c.focus.stats.map((s) => <li><strong>{s.value}</strong> {s.label}</li>)}
+          <li><strong>CKS</strong> Kubernetes Security</li>
+        </ul>
+        <figure class="final-quote">
+          <blockquote><p>{quoteParts.map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}</p></blockquote>
+          <figcaption>{quote.source}</figcaption>
+        </figure>
+        <BandMedia src={bgRacks} />
+      </section>
+
+      <div class="band band-footer theme-dark">
+        <Footer lang="de" inline />
+      </div>
+    </main>
+  </div>
+</Base>
+
+<script>
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal, same classes as on the home page. Without JS everything is visible.
+  if (motion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-ready');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  }
+
+  // Emergency switch: the button plays the night log line by line, once on its own when it scrolls into view
+  const demo = document.querySelector<HTMLElement>('[data-stop]');
+  const button = demo?.querySelector<HTMLButtonElement>('.stop-button');
+  if (demo && button && motion) {
+    const lines = [...demo.querySelectorAll<HTMLElement>('.log')];
+    let timers: number[] = [];
+    const play = () => {
+      timers.forEach(clearTimeout);
+      demo.classList.add('is-playing');
+      lines.forEach((l) => l.classList.remove('is-on'));
+      timers = lines.map((l, i) => window.setTimeout(() => l.classList.add('is-on'), 250 + i * 850));
+      const label = button.querySelector('span');
+      timers.push(window.setTimeout(() => { if (label) label.textContent = button.dataset.again ?? ''; }, 250 + lines.length * 850));
+    };
+    demo.classList.add('is-armed');
+    button.hidden = false;
+    button.addEventListener('click', play);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      if (!demo.classList.contains('is-playing')) play();
+    }, { threshold: 0.3 });
+    io.observe(demo);
+  }
+</script>

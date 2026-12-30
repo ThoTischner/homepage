@@ -1,0 +1,113 @@
+---
+// Architecture sketch of the vulnerability management system: deliberately coarse, no tool names.
+// Two drawings of the same picture: left to right on wide screens, top to bottom on narrow ones.
+// The button shows the emergency case (needs JS, stays hidden without it).
+import { check } from '../data/schwachstellenmanagement';
+---
+
+<div class="check-diagram theme-dark">
+  <svg width="0" height="0" class="check-defs" aria-hidden="true">
+    <defs>
+      <marker id="cd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="tip"/></marker>
+      <marker id="cd-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" class="tip-red"/></marker>
+      <g id="cd-server"><rect class="check-ico" x="14" y="13" width="26" height="12" rx="2"/><rect class="check-ico" x="14" y="29" width="26" height="12" rx="2"/><path class="check-ico" d="M19 19h.1M19 35h.1M26 19h9M26 35h9"/></g>
+      <g id="cd-cloud"><path class="check-ico" d="M19 37a7 7 0 0 1 0-14 9 9 0 0 1 17-1 7.5 7.5 0 0 1 0 15z"/></g>
+      <g id="cd-db"><ellipse class="check-ico" cx="27" cy="16" rx="12" ry="4.5"/><path class="check-ico" d="M15 16v21c0 6 24 6 24 0V16M15 26.5c0 6 24 6 24 0"/></g>
+      <g id="cd-cube"><path class="check-ico" d="M27 12l13 7v15l-13 8-13-8V19zM14 19l13 8 13-8M27 27v15"/></g>
+      <g id="cd-laptop"><rect class="check-ico" x="15" y="15" width="24" height="17" rx="2"/><path class="check-ico" d="M11 38h32"/></g>
+    </defs>
+  </svg>
+  <svg class="wide" viewBox="0 0 1160 450" role="img" aria-label={check.diagram.label}>
+    <rect class="box" x="10" y="80" width="250" height="280" rx="18"/>
+    <text class="t" x="135" y="116" text-anchor="middle" font-size="19">Ihre Systeme</text>
+    <path class="net" d="M37 226H233M64 200v26M135 200v26M206 200v26M64 226v26M135 226v26"/>
+    <path class="net stub" d="M206 226v26"/>
+    <g transform="translate(37 146)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-server"/></g>
+    <g transform="translate(108 146)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-cloud"/></g>
+    <g transform="translate(179 146)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-db"/></g>
+    <g transform="translate(37 252)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-cube"/></g>
+    <g transform="translate(108 252)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-laptop"/></g>
+    <g class="hot" transform="translate(179 252)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-server"/></g>
+    <text x="135" y="338" text-anchor="middle" font-size="15">Server, Cloud, Anwendungen</text>
+
+    <path class="flow" d="M264 220H336" marker-end="url(#cd-arrow)"/>
+    <text x="299" y="208" text-anchor="middle" font-size="15">laufend</text>
+
+    <rect class="box" x="404" y="2" width="196" height="42" rx="21"/>
+    <text x="502" y="29" text-anchor="middle" font-size="16">Aktuelle Bedrohungen</text>
+    <path class="flow" d="M502 46V66" marker-end="url(#cd-arrow)"/>
+    <rect class="core" x="342" y="70" width="320" height="300" rx="20"/>
+    <text class="c" x="502" y="103" text-anchor="middle" font-size="25" font-weight="600">Lagezentrum</text>
+    <text class="c" x="502" y="126" text-anchor="middle" font-size="15">führt alles zusammen</text>
+    <rect class="row" x="360" y="140" width="284" height="52" rx="10"/><text class="c" x="376" y="162" font-size="16" font-weight="600">Systeme</text><text class="c2" x="376" y="181" font-size="14">was läuft und erreichbar ist</text>
+    <rect class="row" x="360" y="200" width="284" height="52" rx="10"/><text class="c" x="376" y="222" font-size="16" font-weight="600">Software</text><text class="c2" x="376" y="241" font-size="14">was wo installiert ist</text>
+    <rect class="row" x="360" y="260" width="284" height="52" rx="10"/><text class="c" x="376" y="282" font-size="16" font-weight="600">Bedrohungen</text><text class="c2" x="376" y="301" font-size="14">was gerade ausgenutzt wird</text>
+    <text class="c" x="502" y="346" text-anchor="middle" font-size="17" font-weight="600">Was betrifft Sie wirklich?</text>
+
+    <path class="flow" d="M666 220H696" marker-end="url(#cd-arrow)"/>
+    <circle class="agent" cx="764" cy="220" r="62"/>
+    <text class="t" x="764" y="218" text-anchor="middle" font-size="20">KI-Agent</text>
+    <text x="764" y="239" text-anchor="middle" font-size="14">bereitet vor</text>
+
+    <path class="flow" d="M830 220H848M848 91V349M848 91H870" marker-end="url(#cd-arrow)"/>
+    <path class="flow" d="M848 177H870" marker-end="url(#cd-arrow)"/><path class="flow" d="M848 263H870" marker-end="url(#cd-arrow)"/><path class="flow" d="M848 349H870" marker-end="url(#cd-arrow)"/>
+    <rect class="box" x="876" y="56" width="274" height="70" rx="16"/><text class="t" x="898" y="87" font-size="18">Maßnahmenplan</text><text x="898" y="109" font-size="15">nach Dringlichkeit sortiert</text>
+    <rect class="box" x="876" y="142" width="274" height="70" rx="16"/><text class="t" x="898" y="173" font-size="18">Vorbereitete Lösungen</text><text x="898" y="195" font-size="15">Sie geben frei</text>
+    <rect class="box" x="876" y="228" width="274" height="70" rx="16"/><text class="t" x="898" y="259" font-size="18">Alarm</text><text x="898" y="281" font-size="15">an die richtigen Personen</text>
+    <rect class="kill" x="876" y="314" width="274" height="70" rx="16"/><text class="t" x="898" y="345" font-size="18">Notschalter</text><text class="r" x="898" y="367" font-size="15">nach Ihren Regeln</text>
+    <rect class="track" x="1088" y="337" width="42" height="24" rx="12"/><circle class="knob" cx="1100" cy="349" r="9"/>
+    <path class="back" d="M1013 388V426H135V368" marker-end="url(#cd-arrow-red)"/>
+    <rect x="462" y="412" width="324" height="28" class="gap"/><text class="r" x="624" y="432" text-anchor="middle" font-size="16">trennt gefährdete Systeme vom Netz</text>
+  </svg>
+  <svg class="tall" viewBox="0 0 380 1006" role="img" aria-label={check.diagram.label}>
+    <rect class="box" x="10" y="10" width="326" height="222" rx="18"/>
+    <text class="t" x="173" y="42" text-anchor="middle" font-size="18">Ihre Systeme</text>
+    <path class="net" d="M50 139H296M87 114v25M173 114v25M259 114v25M87 139v25M173 139v25"/>
+    <path class="net stub" d="M259 139v25"/>
+    <g transform="translate(60 60)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-server"/></g>
+    <g transform="translate(146 60)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-cloud"/></g>
+    <g transform="translate(232 60)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-db"/></g>
+    <g transform="translate(60 164)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-cube"/></g>
+    <g transform="translate(146 164)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-laptop"/></g>
+    <g class="hot" transform="translate(232 164)"><rect class="unit" width="54" height="54" rx="10"/><use href="#cd-server"/></g>
+
+    <path class="flow" d="M90 236V306" marker-end="url(#cd-arrow)"/><text x="78" y="275" text-anchor="end" font-size="14">laufend</text>
+    <rect class="box" x="158" y="244" width="178" height="36" rx="18"/><text x="247" y="267" text-anchor="middle" font-size="14">Aktuelle Bedrohungen</text>
+    <path class="flow" d="M247 282V306" marker-end="url(#cd-arrow)"/>
+    <rect class="core" x="10" y="312" width="326" height="262" rx="18"/>
+    <text class="c" x="173" y="342" text-anchor="middle" font-size="22" font-weight="600">Lagezentrum</text><text class="c" x="173" y="363" text-anchor="middle" font-size="14">führt alles zusammen</text>
+    <rect class="row" x="24" y="376" width="298" height="48" rx="10"/><text class="c" x="38" y="397" font-size="15" font-weight="600">Systeme</text><text class="c2" x="38" y="415" font-size="14">was läuft und erreichbar ist</text>
+    <rect class="row" x="24" y="430" width="298" height="48" rx="10"/><text class="c" x="38" y="451" font-size="15" font-weight="600">Software</text><text class="c2" x="38" y="469" font-size="14">was wo installiert ist</text>
+    <rect class="row" x="24" y="484" width="298" height="48" rx="10"/><text class="c" x="38" y="505" font-size="15" font-weight="600">Bedrohungen</text><text class="c2" x="38" y="523" font-size="14">was gerade ausgenutzt wird</text>
+    <text class="c" x="173" y="558" text-anchor="middle" font-size="16" font-weight="600">Was betrifft Sie wirklich?</text>
+    <path class="flow" d="M173 577V595" marker-end="url(#cd-arrow)"/>
+    <circle class="agent" cx="173" cy="654" r="54"/>
+    <text class="t" x="173" y="653" text-anchor="middle" font-size="18">KI-Agent</text><text x="173" y="672" text-anchor="middle" font-size="14">bereitet vor</text>
+    <path class="flow" d="M173 711V732" marker-end="url(#cd-arrow)"/>
+    <rect class="box" x="10" y="738" width="326" height="58" rx="14"/><text class="t" x="28" y="763" font-size="16">Maßnahmenplan</text><text x="28" y="783" font-size="14">nach Dringlichkeit sortiert</text>
+    <rect class="box" x="10" y="804" width="326" height="58" rx="14"/><text class="t" x="28" y="829" font-size="16">Vorbereitete Lösungen</text><text x="28" y="849" font-size="14">Sie geben frei</text>
+    <rect class="box" x="10" y="870" width="326" height="58" rx="14"/><text class="t" x="28" y="895" font-size="16">Alarm</text><text x="28" y="915" font-size="14">an die richtigen Personen</text>
+    <rect class="kill" x="10" y="936" width="326" height="58" rx="14"/><text class="t" x="28" y="961" font-size="16">Notschalter</text><text class="r" x="28" y="981" font-size="14">trennt Gefährdetes vom Netz</text>
+    <rect class="track" x="276" y="953" width="42" height="24" rx="12"/><circle class="knob" cx="288" cy="965" r="9"/>
+    <path class="back" d="M340 965H364V191H344" marker-end="url(#cd-arrow-red)"/>
+  </svg>
+  <div class="check-switch" data-calm={check.diagram.calm} data-alarm={check.diagram.alarm} data-trigger={check.diagram.trigger} data-reset={check.diagram.reset}>
+    <p aria-live="polite">{check.diagram.calm}</p>
+    <button class="pill pill-ghost" type="button" hidden>{check.diagram.trigger}</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.check-diagram').forEach((root) => {
+    const bar = root.querySelector<HTMLElement>('.check-switch');
+    const state = bar?.querySelector('p');
+    const button = bar?.querySelector('button');
+    if (!bar || !state || !button) return;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const alarm = root.classList.toggle('is-alarm');
+      state.textContent = (alarm ? bar.dataset.alarm : bar.dataset.calm) ?? '';
+      button.textContent = (alarm ? bar.dataset.reset : bar.dataset.trigger) ?? '';
+    });
+  });
+</script>

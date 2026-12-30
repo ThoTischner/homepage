@@ -4249,3 +4249,32 @@ html:has(.band) {
     display: none;
   }
 }
+
+/* Home: teaser below the entry offer */
+.check-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+}
+
+.check-teaser h3 {
+  margin-top: 0.45rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.check-teaser p:last-child {
+  max-width: 44rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 700px) {
+  .check-teaser {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

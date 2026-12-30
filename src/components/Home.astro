@@ -10,6 +10,7 @@ import { Image } from 'astro:assets';
 import speakerImg from '../assets/speaker.jpg';
 import BandMedia from './BandMedia.astro';
 import { logos, logoBand } from '../data/logos';
+import { check } from '../data/schwachstellenmanagement';
 import bgHero from '../assets/bg/hero.jpg';
 import bgFibre from '../assets/bg/projects.jpg';
 import bgEarth from '../assets/bg/timeline.jpg';
@@ -306,6 +307,17 @@ const termData = {
           <ProtectedLink class="pill pill-solid" href={mailto(c.services.review.mailSubject)} fallback={`#${c.contactSection.id}`}>{c.services.review.cta}</ProtectedLink>
         </div>
       </div>
+      {/* Landing page teaser: the page exists in German only */}
+      {lang === 'de' && (
+        <div class="check-teaser glass" data-reveal>
+          <div>
+            <p class="review-label">{check.teaser.label}</p>
+            <h3>{check.teaser.title}</h3>
+            <p>{check.teaser.text}</p>
+          </div>
+          <a class="pill pill-ghost" href={check.path}>{check.teaser.cta} <span aria-hidden="true">→</span></a>
+        </div>
+      )}
       <h3 class="kicker kicker-spaced">{c.services.layersLabel}</h3>
       <p class="section-intro">{c.services.intro}</p>
       {/* System diagram: built bottom-up (foundation first). DOM order = build order, drawn bottom to top. */}

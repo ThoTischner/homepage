@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { t, contact, routes } from '../i18n/content';
 import { getPosts, postUrl } from '../lib/blog';
+import { check } from '../data/schwachstellenmanagement';
 
 export const GET: APIRoute = async ({ site }) => {
   const de = t('de');
@@ -37,6 +38,12 @@ ${en.tech.core.map((k) => `- ${k.name} (since ${k.since}): ${k.text}`).join('\n'
 
 ${en.services.review.text}
 ${en.services.review.facts.map((f) => `- ${f.label}: ${f.text}`).join('\n')}
+
+## Vulnerability management (page in German)
+
+[${check.h1}](${url(check.path)}): ${check.summary} ${check.lead}
+
+${check.faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 
 ## How he works (in his own words)
 
