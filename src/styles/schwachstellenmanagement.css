@@ -1002,6 +1002,8 @@
   margin-bottom: 1.5rem;
   border-radius: 50%;
   object-fit: cover;
+  /* Portrait format: keep the top of the head inside the circle */
+  object-position: 50% 4%;
 }
 
 .check .final-facts {
